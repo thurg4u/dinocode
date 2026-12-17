@@ -19,7 +19,21 @@
 @keyframes reward-in{from{transform:scale(.88);opacity:.15}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.reward-reveal{animation:none}}
 @media(max-width:500px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><header><h1>🦖 DinoCode</h1><p>Jurská akademie malých ajťáků</p></header><main><div class="bar"><button class="small" id="homeBtn">🏠 Domů</button><strong id="score">⭐ 0</strong><button class="small" id="sound">🔇 Zvuk vypnutý</button></div><section id="home"><div class="lesson-head"><h2>Lekce 9 · Jak mluví počítač</h2><small>Binární kód</small></div><div class="menu"><button data-mode="eggs"><b>🥚</b>Záchrana vajec</button><button data-mode="decode"><b>🦖</b>Tajný dinosaurus</button><button data-mode="repair"><b>🛠️</b>Oprav kód</button><button data-mode="lab"><b>🎨</b>Pixelová laboratoř</button></div><div class="lesson-head"><h2>Lekce 10 · Modelování</h2><small>Mapy a grafy</small></div><div class="lesson-theme" aria-label="Vyber svět"><button data-world="dino" aria-pressed="true">🦖 Dinosauři</button><button data-world="car" aria-pressed="false">🏎️ Auta</button><button data-world="ball" aria-pressed="false">⚽ Fotbal</button></div><div class="menu new" id="models"></div><div class="lesson-head"><h2 id="collectionTitle">Tvoje sbírka</h2><small id="collectionProgress"></small></div><div class="lesson-theme collection-tabs" aria-label="Prohlédni si sbírku"><button data-album="dino" aria-pressed="true">🦖 Dinosauři</button><button data-album="car" aria-pressed="false">🏎️ Garáž</button><button data-album="ball" aria-pressed="false">⚽ Fotbal</button></div><div class="collection album" id="collection"></div></section><section id="game" hidden class="panel" aria-label="Hra"></section></main><footer>DinoCode · Jurská akademie</footer><script>
+
+.album{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.reward-card.photo-card{min-height:188px}
+.reward-card.photo-card .card-picture{height:92px;position:relative;overflow:hidden;background:#e8eee8}
+.card-picture .image-fallback{position:absolute;inset:0;display:grid;place-items:center}
+.card-picture img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#e8eee8;border-radius:8px}
+.card-picture img[hidden]{display:none}
+.reward-card.club-card .card-picture img{padding:5px}
+.card-credit{font-size:10px;line-height:1.25;color:#eff4e9;overflow-wrap:anywhere;margin-top:auto}
+.card-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.reward-reveal .photo-card .card-picture{height:136px}
+.reward-reveal .photo-card{min-height:210px}
+.bonus-label{font-size:15px;color:#ffe08c;font-weight:800;margin:12px 0 7px}
+@media(max-width:500px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><header><h1>🦖 DinoCode</h1><p>Jurská akademie malých ajťáků</p></header><main><div class="bar"><button class="small" id="homeBtn">🏠 Domů</button><strong id="score">⭐ 0</strong><button class="small" id="sound">🔇 Zvuk vypnutý</button></div><section id="home"><div class="lesson-head"><h2>Lekce 9 · Jak mluví počítač</h2><small>Binární kód</small></div><div class="menu"><button data-mode="eggs"><b>🥚</b>Záchrana vajec</button><button data-mode="decode"><b>🦖</b>Tajný dinosaurus</button><button data-mode="repair"><b>🛠️</b>Oprav kód</button><button data-mode="lab"><b>🎨</b>Pixelová laboratoř</button></div><div class="lesson-head"><h2>Lekce 10 · Modelování</h2><small>Mapy a grafy</small></div><div class="lesson-theme" aria-label="Vyber svět"><button data-world="dino" aria-pressed="true">🦖 Dinosauři</button><button data-world="car" aria-pressed="false">🏎️ Auta</button><button data-world="ball" aria-pressed="false">⚽ Fotbal</button></div><div class="menu new" id="models"></div><div class="lesson-head"><h2 id="collectionTitle">Tvoje sbírka</h2><small id="collectionProgress"></small></div><div class="lesson-theme collection-tabs" aria-label="Prohlédni si sbírku"><button data-album="dino" aria-pressed="true">🦖 Dinosauři</button><button data-album="car" aria-pressed="false">🏎️ Garáž</button><button data-album="ball" aria-pressed="false">⚽ Fotbal</button></div><div class="collection album" id="collection"></div></section><section id="game" hidden class="panel" aria-label="Hra"></section></main><footer>DinoCode · Jurská akademie<br><small>Neoficiální výuková hra. Fotografie a klubové znaky: zdroje uvedeny na kartách. Značky patří jejich vlastníkům; nejde o spolupráci s kluby ani výrobci.</small></footer><script>
 'use strict';
 const $=id=>document.getElementById(id);const creatures=[['🦖','Tyranosaurus'],['🦕','Brachiosaurus'],['🦴','Fosilie'],['🥚','Dinosauří vejce'],['🐾','Dinosauří stopa'],['🌋','Sopka'],['🦴','Kosterní nález'],['🦕','Apatosaurus'],['🦖','Allosaurus'],['🏆','Mistr průzkumník'],['🦕','Triceratops'],['🦕','Stegosaurus'],['🦖','Velociraptor'],['🦖','Spinosaurus']];
 const puzzles=[{name:'Dinosauří vejce',rows:['001100','011110','011110','111111','111111','011110']},{name:'Dinosauří stopa',rows:['001010','101011','101010','011110','011110','001100']},{name:'Tyranosaurus',rows:['00000111','00000101','00000111','10001110','11011100','11111100','00101000','00101000']},{name:'Brachiosaurus',rows:['00000110','00000110','00000100','10000100','11001100','11111100','01010100','01010100']},{name:'Sopka',rows:['00101000','00010000','00111000','00111000','01111100','01111100','11111110','11111110']},{name:'Fosilie',rows:['11000011','11100111','01111110','00111100','00111100','01111110','11100111','11000011']}];
@@ -54,15 +68,257 @@ const football=[
  ['🇧🇷','Neymar','Fotbalista','#778f32','#f3ee8a'],
  ['👕','Liverpool FC','Klub','#942d37','#ffd0c2'],
  ['🇪🇬','Mohamed Salah','Fotbalista','#9d3f35','#fbb9a5'],
- ['👕','FK Pardubice','Klub','#953b3e','#ffe1cf']
+ ['👕','FK Pardubice','Klub','#953b3e','#ffe1cf'],
+ ['🏑','SOKOLI Pardubice','Florbal · bonus','#a12b37','#ffe1cf']
 ];
+const cardImages={
+ "Ferrari F40": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Ferrari_F40.jpg/330px-Ferrari_F40.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Ferrari_F40.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ferrari_F40.jpg",
+  "author": "Chris J. Moffett",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+ },
+ "Ford Mustang": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ford_Mustang.png/330px-Ford_Mustang.png",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ford_Mustang.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Ford_Mustang.png",
+  "author": "KushoMando",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Porsche 911": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Green_Porsche_911.jpg/250px-Green_Porsche_911.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Green_Porsche_911.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Porsche_911.jpg",
+  "author": "Mathious Ier",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Audi R8": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Audi_r8.jpg/330px-Audi_r8.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Audi_r8.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Audi_r8.jpg",
+  "author": "Iorisrandombses5001",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Škoda 130 RS": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/130RS.JPG/330px-130RS.JPG",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/2/20/130RS.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:130RS.JPG",
+  "author": "Martin Happy Zub",
+  "license": "Public domain",
+  "licenseUrl": ""
+ },
+ "Lamborghini Aventador": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lamborghini_Aventador.jpg/330px-Lamborghini_Aventador.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/1/19/Lamborghini_Aventador.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador.jpg",
+  "author": "Damian Morys",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "Nissan GT-R": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Nissan_GT-R.jpg/330px-Nissan_GT-R.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Nissan_GT-R.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nissan_GT-R.jpg",
+  "author": "douglasjose",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "BMW M3": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/BMW_M3.jpg/330px-BMW_M3.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/7/79/BMW_M3.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:BMW_M3.jpg",
+  "author": "Thomas Wolf (Der Wolf im Wald)",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "McLaren P1": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2015_McLaren_P1.jpg/330px-2015_McLaren_P1.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/7/7e/2015_McLaren_P1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_McLaren_P1.jpg",
+  "author": "Bjohns67",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "Toyota Supra": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Toyota_Supra_Sup.jpg/330px-Toyota_Supra_Sup.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Toyota_Supra_Sup.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyota_Supra_Sup.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "Chevrolet Corvette": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A_Chevrolet_Corvette_C8.jpg/330px-A_Chevrolet_Corvette_C8.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/0/04/A_Chevrolet_Corvette_C8.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Chevrolet_Corvette_C8.jpg",
+  "author": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "Mercedes-AMG GT": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/MERCEDES-AMG_GT.jpg/330px-MERCEDES-AMG_GT.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/b/bf/MERCEDES-AMG_GT.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-AMG_GT.jpg",
+  "author": "Llaaww",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Ferrari 488 GTB": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ferrari_488_GTB.jpg/330px-Ferrari_488_GTB.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/5/51/Ferrari_488_GTB.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ferrari_488_GTB.jpg",
+  "author": "emperornie",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "Bugatti Chiron": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/A_Bugatti_Chiron.jpg/330px-A_Bugatti_Chiron.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/1/16/A_Bugatti_Chiron.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Bugatti_Chiron.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "Lionel Messi": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Lionel_Messi_close-up.jpg/250px-Lionel_Messi_close-up.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/7/74/Lionel_Messi_close-up.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_close-up.jpg",
+  "author": "Fanny Schertzer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Cristiano Ronaldo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cristiano_Ronaldo%2C_2011.jpg/250px-Cristiano_Ronaldo%2C_2011.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/7/79/Cristiano_Ronaldo%2C_2011.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo%2C_2011.jpg",
+  "author": "Jan S0L0",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "Petr Čech": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%C4%8Cech_Petr.jpg/250px-%C4%8Cech_Petr.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/8/8c/%C4%8Cech_Petr.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cech_Petr.jpg",
+  "author": "Sławek",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "Kylian Mbappé": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Kylian_Mbappe_France_v_Spain_7.24.26-052.jpg/250px-Kylian_Mbappe_France_v_Spain_7.24.26-052.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/1/14/Kylian_Mbappe_France_v_Spain_7.24.26-052.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Spain_7.24.26-052.jpg",
+  "author": "Bryan Berlin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "Erling Haaland": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Erling_Haaland_June_2025.jpg/250px-Erling_Haaland_June_2025.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/7/71/Erling_Haaland_June_2025.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_June_2025.jpg",
+  "author": "MichaelEmilio",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "Pavel Nedvěd": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pavel_Nedv%C4%9Bd.jpg/250px-Pavel_Nedv%C4%9Bd.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/4/46/Pavel_Nedv%C4%9Bd.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pavel_Nedv%C4%9Bd.jpg",
+  "author": "Pavel Lebeda",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "Neymar": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Neymar.jpg/330px-Neymar.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/6/62/Neymar.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Neymar.jpg",
+  "author": "Sergio Savarese",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "Mohamed Salah": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Mo_Salah.jpg/330px-Mo_Salah.jpg",
+  "fallback": "https://upload.wikimedia.org/wikipedia/commons/8/89/Mo_Salah.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mo_Salah.jpg",
+  "author": "Eric The Fish",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "AC Sparta Praha": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/AC-Sparta-LOGO2021.svg",
+  "fallback": "",
+  "source": "https://commons.wikimedia.org/wiki/File:AC-Sparta-LOGO2021.svg",
+  "author": "AC Sparta Praha",
+  "license": "Public domain (logo)",
+  "licenseUrl": ""
+ },
+ "SK Slavia Praha": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/SK_Slavia_Praha_full_logo.svg",
+  "fallback": "",
+  "source": "https://commons.wikimedia.org/wiki/File:SK_Slavia_Praha_full_logo.svg",
+  "author": "SK Slavia Praha / eSports.cz / JT Design",
+  "license": "Public domain (logo)",
+  "licenseUrl": ""
+ },
+ "FC Barcelona": {
+  "url": "https://sportstomorrow.fcbarcelona.com/wp-content/uploads/2020/05/cropped-escudo_fcb.png",
+  "fallback": "",
+  "source": "https://sportstomorrow.fcbarcelona.com/",
+  "author": "FC Barcelona",
+  "license": "Klubový znak",
+  "licenseUrl": ""
+ },
+ "Real Madrid": {
+  "url": "https://outletdelfutbol.co/cdn/shop/collections/Real_Madrid_CF_svg.png?v=1727498636",
+  "fallback": "",
+  "source": "https://outletdelfutbol.co/collections/real-madrid-cf-1",
+  "author": "Real Madrid CF · Outlet De Fútbol",
+  "license": "Klubový znak",
+  "licenseUrl": ""
+ },
+ "Liverpool FC": {
+  "url": "https://a.espncdn.com/guid/a47fbcec-c948-cf4c-9e41-3dfa37588c9c/logos/primary_logo_on_secondary_color.png",
+  "fallback": "",
+  "source": "https://www.espn.in/football/team/_/id/364",
+  "author": "Liverpool FC · ESPN",
+  "license": "Klubový znak",
+  "licenseUrl": ""
+ },
+ "FK Pardubice": {
+  "url": "https://assets.football-logos.cc/logos/czech-republic/1500x1500/pardubice.4cef66c0.png",
+  "fallback": "",
+  "source": "https://football-logos.cc/czech-republic/pardubice/",
+  "author": "FK Pardubice · Football Logos",
+  "license": "Klubový znak",
+  "licenseUrl": ""
+ },
+ "SOKOLI Pardubice": {
+  "url": "https://identity.cz/wp-content/themes/yootheme/cache/sokoli-pardubice-05-f01c966b.png",
+  "fallback": "",
+  "source": "https://identity.cz/project/sokoli-pardubice/",
+  "author": "SOKOLI Pardubice · IDENTITY",
+  "license": "Klubový znak",
+  "licenseUrl": ""
+ }
+};
 const albumData={dino:creatures,car:garage,ball:football};
 const albumNames={dino:'Dinosauří sbírka',car:'Tvoje garáž',ball:'Fotbalové karty'};
 let album='dino',themeUnlocked={car:[],ball:[]},completedThemes={dino:[],car:[],ball:[]};
 let score=0,unlocked=[],mode='',level=0,bits=[],target=[],size=6,done=false,sound=false,eggRound=0,eggGoal=0,eggSuccess=0;try{const saved=JSON.parse(localStorage.getItem('dinocode-v1')||'{}');score=Number(saved.score)||0;unlocked=Array.isArray(saved.unlocked)?saved.unlocked:[];for(const theme of ['car','ball'])if(Array.isArray(saved.themeUnlocked?.[theme]))themeUnlocked[theme]=saved.themeUnlocked[theme];for(const theme of ['dino','car','ball'])if(Array.isArray(saved.completedThemes?.[theme]))completedThemes[theme]=saved.completedThemes[theme]}catch(e){};
 function save(){try{localStorage.setItem('dinocode-v1',JSON.stringify({score,unlocked,themeUnlocked,completedThemes}))}catch(e){}}
 function collected(theme){return theme==='dino'?unlocked:themeUnlocked[theme]}
-function cardHTML(card,index,owned,theme){const [emoji,name,kind,shade,trim]=card;return `<div class="reward-card ${owned?'owned':'locked'}" style="--card-shade:${shade||'#376b44'};--card-trim:${trim||'#d9f99d'}"><div class="card-picture" aria-hidden="true">${owned?emoji:'🔒'}</div><div class="card-name">${owned?name:'Tajná karta'}</div>${owned&&kind?'<small>'+kind+'</small>':''}</div>`}
+function attrEscape(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function cardImageError(img){const backup=img.dataset.fallback;if(backup){img.dataset.fallback='';img.src=backup}else{img.hidden=true}}
+function cardHTML(card,index,owned,theme){
+ const [emoji,name,kind,shade,trim]=card,media=owned?cardImages[name]:null;
+ const visual=media?`<span class="image-fallback" aria-hidden="true">${emoji}</span><img src="${attrEscape(media.url)}" data-fallback="${attrEscape(media.fallback)}" alt="${attrEscape(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="cardImageError(this)">`:owned?emoji:'🔒';
+ const credit=media?`<div class="card-credit"><a href="${attrEscape(media.source)}" target="_blank" rel="noopener noreferrer">${attrEscape(media.author)}</a> · ${media.licenseUrl?`<a href="${attrEscape(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${attrEscape(media.license)}</a>`:attrEscape(media.license)}</div>`:'';
+ return `<div class="reward-card ${owned?'owned':'locked'} ${media?'photo-card':''} ${kind==='Klub'||name==='SOKOLI Pardubice'?'club-card':''}" style="--card-shade:${shade||'#376b44'};--card-trim:${trim||'#d9f99d'}"><div class="card-picture" ${media?'':'aria-hidden="true"'}>${visual}</div><div class="card-name">${owned?name:'Tajná karta'}</div>${owned&&kind?'<small>'+kind+'</small>':''}${credit}</div>`;
+}
 function update(){
  $('score').textContent='⭐ '+score;
  const cards=albumData[album],own=collected(album);
@@ -77,14 +333,16 @@ function reward(){score++;const next=creatures.findIndex((_,i)=>!unlocked.includ
 function themedReward(theme,missionKey){
  score++;
  const own=collected(theme),cards=albumData[theme];
- let card=null,index=-1;
+ let card=null,index=-1,bonus=null;
  if(!completedThemes[theme].includes(missionKey)){
   completedThemes[theme].push(missionKey);
-  index=cards.findIndex((_,i)=>!own.includes(i));
+  index=cards.findIndex((_,i)=>!own.includes(i)&&(theme!=='ball'||i!==14));
   if(index>=0){own.push(index);card=cards[index]}
  }
+ // Speciální místní odměna po první úspěšné sportovní misi.
+ if(theme==='ball'&&!own.includes(14)){own.push(14);bonus=cards[14]}
  album=theme;save();update();beep();
- return {card,index,theme,complete:cards.every((_,i)=>own.includes(i))};
+ return {card,index,bonus,theme,complete:cards.every((_,i)=>own.includes(i))};
 }
 function home(){mode='';$('game').hidden=true;$('home').hidden=false;update()}$('homeBtn').onclick=home;$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 Zvuk zapnutý':'🔇 Zvuk vypnutý';beep()};document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
 function start(m){album='dino';update();mode=m;level=0;eggRound=0;eggSuccess=0;$('home').hidden=true;$('game').hidden=false;if(m==='eggs')egg();else setup()}
@@ -117,7 +375,7 @@ function setup10(){solved=false;mapSelected=null;drawn=new Set();trail=[0];count
 function maxStage(){return (m10==='map'||m10==='path')?graphs.length:chartData.length}
 function heading(){return `<p class="lesson-kicker">Lekce 10 · ${w().label} · ${stage+1}/${maxStage()}</p><h2 class="mission-title">${missionIcons[missionModes.indexOf(m10)]} ${w().mission[missionModes.indexOf(m10)]}</h2>`}
 function result10(){return '<p class="status" id="msg" aria-live="polite"></p><div id="reward10" class="reward-reveal" hidden></div><div class="actions"><button id="next10" hidden>Další mise ➜</button></div>'}
-function finish10(message){if(solved)return;solved=true;const earned=themedReward(world,m10+':'+stage);$('msg').textContent=message+' ⭐ +1';if(earned.card){$('reward10').hidden=false;$('reward10').innerHTML='<div class="reward-caption">🎉 Nová karta do sbírky!</div>'+cardHTML(earned.card,earned.index,true,earned.theme)+(earned.complete?'<strong>Celá sbírka je odemčená! 🏆</strong>':'')}else if(earned.complete){$('msg').textContent+=' · Sbírka je kompletní! 🏆'}$('next10').hidden=false;$('next10').textContent=stage===maxStage()-1?'🏠 Zpět na výběr misí':'Další mise ➜';$('next10').onclick=()=>{if(stage===maxStage()-1)home();else{stage++;setup10()}}}
+function finish10(message){if(solved)return;solved=true;const earned=themedReward(world,m10+':'+stage);$('msg').textContent=message+' ⭐ +1';if(earned.card||earned.bonus){$('reward10').hidden=false;$('reward10').innerHTML='<div class="reward-caption">🎉 '+(earned.card&&earned.bonus?'Dvě nové karty!':'Nová karta do sbírky!')+'</div>'+(earned.card?cardHTML(earned.card,earned.index,true,earned.theme):'')+(earned.bonus?'<div class="bonus-label">🏑 Bonus z Pardubic</div>'+cardHTML(earned.bonus,14,true,earned.theme):'')+(earned.complete?'<strong>Celá sbírka je odemčená! 🏆</strong>':'')}else if(earned.complete){$('msg').textContent+=' · Sbírka je kompletní! 🏆'}$('next10').hidden=false;$('next10').textContent=stage===maxStage()-1?'🏠 Zpět na výběr misí':'Další mise ➜';$('next10').onclick=()=>{if(stage===maxStage()-1)home();else{stage++;setup10()}}}
 function say10(message){$('msg').textContent=message;beep(false)}
 function key10(a,b){return [Math.min(a,b),Math.max(a,b)].join('-')}
 function graph(){return graphs[stage]}
